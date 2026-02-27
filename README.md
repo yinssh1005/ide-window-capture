@@ -1,117 +1,64 @@
-# IntelliJ Platform Plugin Template
+# IDE Window Capture - IntelliJ IDEA Plugin
 
-[![Twitter Follow](https://img.shields.io/badge/follow-%40JBPlatform-1DA1F2?logo=twitter)](https://twitter.com/JBPlatform)
-[![Developers Forum](https://img.shields.io/badge/JetBrains%20Platform-Join-blue)][jb:forum]
+[![JetBrains Plugins](https://img.shields.io/jetbrains/plugin/v/y.e.ide-window-capture.svg)](https://plugins.jetbrains.com/plugin/y.e.ide-window-capture)
 
-## Plugin template structure
+## 简介 (Description)
 
-A generated project contains the following content structure:
+**IDE Window Capture** 是一款专为 IntelliJ Platform 开发的实用插件。它能够帮助开发者快速截取指定 Tool Window（工具窗口）的屏幕截图，并自动将其保存至当前项目的根目录下。
 
+与其他普通截屏工具不同，该插件特别优化了对滚动内容的支持，能够尝试捕获完整的视图内容（如超长的 Terminal 输出或完整的 Project 树），而不仅仅是当前可见的部分。
+
+## 主要功能 (Features)
+
+- **精准截屏**：通过输入 Tool Window 的 ID（如 `Project`, `Terminal`, `Build`, `Version Control` 等）进行定向截屏。
+- **全视图捕获**：支持自动识别 `JScrollPane` 并尝试截取完整的滚动视图内容。
+- **快速保存**：截屏文件以 `screenshot_[WindowName]_[Timestamp].png` 格式自动保存到项目根目录，无需手动选择路径。
+- **智能提示**：当找不到指定的 Tool Window 时，会列出当前 IDE 中所有可用的 ID 供参考。
+
+## 安装指南 (Installation)
+
+### 从 JetBrains Marketplace 安装
+
+1. 打开 IntelliJ IDEA。
+2. 进入 `File` → `Settings` → `Plugins` (macOS 系统为 `IntelliJ IDEA` → `Settings` → `Plugins`)。
+3. 点击 `Marketplace` 标签页。
+4. 搜索 **"Ide-Window-Capture"**。
+5. 点击 `Install` 并根据提示重启 IDE。
+
+### 手动安装
+
+1. 从 [Releases](../../releases) 页面下载最新的插件 ZIP 文件。
+2. 打开 IntelliJ IDEA 的 `Plugins` 设置页面。
+3. 点击齿轮图标 ⚙️，选择 `Install Plugin from Disk...`。
+4. 选择下载的 ZIP 文件并确认。
+5. 重启 IDE。
+
+## 使用方法 (Usage)
+
+1. 在 IDE 顶部菜单栏中找到 **`Tools` (工具)** 菜单。
+2. 点击菜单底部的 **`Capture Tool Window Screenshot`**。
+3. 在弹出的对话框中输入你想要截取的 Tool Window 名称。
+   - 例如：输入 `Project` 截取项目结构树。
+   - 例如：输入 `Terminal` 截取终端内容。
+4. 截图完成后，IDE 会弹出提示显示保存的文件路径。截图将以 PNG 格式保存在项目根目录下。
+
+## 运行环境要求 (Requirements)
+
+- **IDE**: IntelliJ IDEA 2021.1 或更高版本（或其它基于 IntelliJ Platform 的 IDE，如 PyCharm, WebStorm, Android Studio 等）。
+- **Java**: Java 11 或更高版本。
+
+## 开发者相关 (Development)
+
+### 从源码构建 (Building from Source)
+
+如果你想自行编译此项目，请确保已安装 JDK 17+，然后在项目根目录下运行：
+
+```bash
+./gradlew buildPlugin
 ```
-.
-├── .run/                   Predefined Run/Debug Configurations
-├── build/                  Output build directory
-├── gradle
-│   ├── wrapper/            Gradle Wrapper
-├── src                     Plugin sources
-│   ├── main
-│   │   ├── kotlin/         Kotlin production sources
-│   │   └── resources/      Resources - plugin.xml, icons, messages
-├── .gitignore              Git ignoring rules
-├── build.gradle.kts        Gradle build configuration
-├── gradle.properties       Gradle configuration properties
-├── gradlew                 *nix Gradle Wrapper script
-├── gradlew.bat             Windows Gradle Wrapper script
-├── README.md               README
-└── settings.gradle.kts     Gradle project settings
-```
 
-In addition to the configuration files, the most crucial part is the `src` directory, which contains our implementation
-and the manifest for our plugin – [plugin.xml][file:plugin.xml].
+编译生成的安装包位于 `build/distributions/` 目录下。
 
-> [!NOTE]
-> To use Java in your plugin, create the `/src/main/java` directory.
+---
 
-## Plugin configuration file
-
-The plugin configuration file is a [plugin.xml][file:plugin.xml] file located in the `src/main/resources/META-INF`
-directory.
-It provides general information about the plugin, its dependencies, extensions, and listeners.
-
-You can read more about this file in the [Plugin Configuration File][docs:plugin.xml] section of our documentation.
-
-If you're still not quite sure what this is all about, read our
-introduction: [What is the IntelliJ Platform?][docs:intro]
-
-$H$H Predefined Run/Debug configurations
-
-Within the default project structure, there is a `.run` directory provided containing predefined *Run/Debug
-configurations* that expose corresponding Gradle tasks:
-
-| Configuration name | Description                                                                                                                                                                         |
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Run Plugin         | Runs [`:runIde`][gh:intellij-platform-gradle-plugin-runIde] IntelliJ Platform Gradle Plugin task. Use the *Debug* icon for plugin debugging.                                        |
-| Run Tests          | Runs [`:test`][gradle:lifecycle-tasks] Gradle task.                                                                                                                                 |
-| Run Verifications  | Runs [`:verifyPlugin`][gh:intellij-platform-gradle-plugin-verifyPlugin] IntelliJ Platform Gradle Plugin task to check the plugin compatibility against the specified IntelliJ IDEs. |
-
-> [!NOTE]
-> You can find the logs from the running task in the `idea.log` tab.
-
-## Publishing the plugin
-
-> [!TIP]
-> Make sure to follow all guidelines listed in [Publishing a Plugin][docs:publishing] to follow all recommended and
-> required steps.
-
-Releasing a plugin to [JetBrains Marketplace](https://plugins.jetbrains.com) is a straightforward operation that uses
-the `publishPlugin` Gradle task provided by
-the [intellij-platform-gradle-plugin][gh:intellij-platform-gradle-plugin-docs].
-
-You can also upload the plugin to the [JetBrains Plugin Repository](https://plugins.jetbrains.com/plugin/upload)
-manually via UI.
-
-## Useful links
-
-- [IntelliJ Platform SDK Plugin SDK][docs]
-- [IntelliJ Platform Gradle Plugin Documentation][gh:intellij-platform-gradle-plugin-docs]
-- [IntelliJ Platform Explorer][jb:ipe]
-- [JetBrains Marketplace Quality Guidelines][jb:quality-guidelines]
-- [IntelliJ Platform UI Guidelines][jb:ui-guidelines]
-- [JetBrains Marketplace Paid Plugins][jb:paid-plugins]
-- [IntelliJ SDK Code Samples][gh:code-samples]
-
-[docs]: https://plugins.jetbrains.com/docs/intellij
-
-[docs:intro]: https://plugins.jetbrains.com/docs/intellij/intellij-platform.html?from=IJPluginTemplate
-
-[docs:plugin.xml]: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html?from=IJPluginTemplate
-
-[docs:publishing]: https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html?from=IJPluginTemplate
-
-[file:plugin.xml]: ./src/main/resources/META-INF/plugin.xml
-
-[gh:code-samples]: https://github.com/JetBrains/intellij-sdk-code-samples
-
-[gh:intellij-platform-gradle-plugin]: https://github.com/JetBrains/intellij-platform-gradle-plugin
-
-[gh:intellij-platform-gradle-plugin-docs]: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
-
-[gh:intellij-platform-gradle-plugin-runIde]: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-tasks.html#runIde
-
-[gh:intellij-platform-gradle-plugin-verifyPlugin]: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-tasks.html#verifyPlugin
-
-[gradle:lifecycle-tasks]: https://docs.gradle.org/current/userguide/java_plugin.html#lifecycle_tasks
-
-[jb:github]: https://github.com/JetBrains/.github/blob/main/profile/README.md
-
-[jb:forum]: https://platform.jetbrains.com/
-
-[jb:quality-guidelines]: https://plugins.jetbrains.com/docs/marketplace/quality-guidelines.html
-
-[jb:paid-plugins]: https://plugins.jetbrains.com/docs/marketplace/paid-plugins-marketplace.html
-
-[jb:quality-guidelines]: https://plugins.jetbrains.com/docs/marketplace/quality-guidelines.html
-
-[jb:ipe]: https://jb.gg/ipe
-
-[jb:ui-guidelines]: https://jetbrains.github.io/ui
+*由 Ethan 开发，旨在提升开发协作与文档编写效率。*
