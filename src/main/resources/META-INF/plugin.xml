@@ -14,7 +14,13 @@
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        A plugin to capture a screenshot of a specified Tool Window and save it to the project root.
+        <p>Captures the full content of any IntelliJ Platform Tool Window (<code>Project</code>, <code>Terminal</code>, <code>Build</code>, ...) and saves it as a PNG into your project root.</p>
+        <p>Unlike ordinary screen capture, the entire scrollable view is rendered at once: one long terminal output or a fully expanded project tree fits in a single image — no scrolling, no stitching.</p>
+        <ul>
+            <li>Full-content capture of scrollable views, streamed to disk with bounded memory</li>
+            <li>HiDPI-aware output at physical pixel resolution (Retina-ready)</li>
+            <li>Supports the AI Assistant window in both Chat (Swing) and Agent (Compose) modes</li>
+        </ul>
     ]]></description>
 
     <!-- Product and plugin compatibility requirements.

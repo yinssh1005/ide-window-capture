@@ -1,68 +1,123 @@
+<p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a></p>
+
 # IDE Window Capture - IntelliJ IDEA Plugin
 
 [![JetBrains Plugins](https://img.shields.io/jetbrains/plugin/v/y.e.ide-window-capture.svg)](https://plugins.jetbrains.com/plugin/y.e.ide-window-capture)
 
-## 简介 (Description)
+## Description
 
-**IDE Window Capture** 是一款专为 IntelliJ Platform 开发的实用插件。它能够帮助开发者快速截取指定 Tool Window（工具窗口）的屏幕截图，并自动将其保存至当前项目的根目录下。
+**IDE Window Capture** is a practical plugin built for the IntelliJ Platform. It captures a screenshot of a specified
+Tool Window and automatically saves it to the root directory of the current project.
 
-与其他普通截屏工具不同，该插件特别优化了对滚动内容的支持，能够尝试捕获完整的视图内容（如超长的 Terminal 输出或完整的 Project 树），而不仅仅是当前可见的部分。
+Unlike ordinary screen capture tools, this plugin is optimized for *scrollable* content: it temporarily lays out the
+scrollable view inside the tool window to its full content size before rendering, so you can grab an entire long
+Terminal output or a fully expanded Project tree in a single shot — not just the part currently visible on screen.
 
-## 主要功能 (Features)
+## Features
 
-- **精准截屏**：通过输入 Tool Window 的 ID（如 `Project`, `Terminal`, `Build`, `Version Control` 等）进行定向截屏。
-- **全视图捕获**：支持自动识别 `JScrollPane` 并尝试截取完整的滚动视图内容。
-- **快速保存**：截屏文件以 `screenshot_[WindowName]_[Timestamp].png` 格式自动保存到项目根目录，无需手动选择路径。
-- **智能提示**：当找不到指定的 Tool Window 时，会列出当前 IDE 中所有可用的 ID 供参考。
+- **Targeted capture**: enter a Tool Window **ID** (e.g. `Project`, `Terminal`, `Build`, `Version Control`) to capture
+  that specific window.
+- **Full-view capture**: automatically detects the `JScrollPane` and captures the entire scrollable view, regardless of
+  the current scroll position.
+- **Very long screenshots without OOM**: the image is rendered in chunks and streamed row-by-row to a PNG file, so
+  memory usage depends only on the width, not the total height. Even a screenshot tens of thousands of pixels tall
+  won't run out of memory.
+- **Native HiDPI resolution**: rendering honors the screen scale factor, so on Retina displays the output is at 2×
+  physical pixels — no blur.
+- **Supports both AI Assistant views**: Chat and Agent are rendered with completely different technologies, and the
+  plugin handles each one accordingly (see below).
+- **Fast saving**: screenshot files are saved automatically to the project root as
+  `screenshot_[WindowID]_[Timestamp].png` — no need to pick a path manually.
+- **Smart feedback**: if the requested Tool Window is not found, the dialog lists all available IDs in the current IDE.
 
-## 安装指南 (Installation)
+## About the AI Assistant Tool Window
 
-### 从 JetBrains Marketplace 安装
+The two modes of JetBrains AI Assistant use completely different underlying technologies:
 
-1. 打开 IntelliJ IDEA。
-2. 进入 `File` → `Settings` → `Plugins` (macOS 系统为 `IntelliJ IDEA` → `Settings` → `Plugins`)。
-3. 点击 `Marketplace` 标签页。
-4. 搜索 **"Ide-Window-Capture"**。
-5. 点击 `Install` 并根据提示重启 IDE。
+|           | Rendering       | Component tree                         | Capture method               |
+|-----------|-----------------|----------------------------------------|------------------------------|
+| **Chat**  | Swing           | `JBScrollPane` → `ScrollableChatPanel` | Full-content long screenshot |
+| **Agent** | Compose / Jewel | `ComposePanel` → `SkiaLayer`           | Visible area only            |
 
-### 手动安装
+The Agent UI is drawn by the GPU onto its own Skia surface, so Swing's `printAll()` cannot obtain any pixels (the output
+would be blank). The plugin therefore falls back to a screen grab for the Agent view.
 
-1. 从 [Releases](../../releases) 页面下载最新的插件 ZIP 文件。
-2. 打开 IntelliJ IDEA 的 `Plugins` 设置页面。
-3. 点击齿轮图标 ⚙️，选择 `Install Plugin from Disk...`。
-4. 选择下载的 ZIP 文件并确认。
-5. 重启 IDE。
+When you enter the ID `AIAssistant`, the plugin asks whether you are in **Chat** or **Agent** mode. If you pick
+**Agent**, please note:
 
-## 使用方法 (Usage)
+- Only the **currently visible area** can be captured. Agent scrolling is managed internally by Compose and is
+  invisible/untouchable from the Swing layer.
+- Make sure the target area is **not obstructed by other windows** during the capture, or the obstructing window will
+  be captured along with it.
 
-1. 在 IDE 顶部菜单栏中找到 **`Tools` (工具)** 菜单。
-2. 点击菜单底部的 **`Capture Tool Window Screenshot`**。
-3. 在弹出的对话框中输入你想要截取的 Tool Window 名称。
-   - 例如：输入 `Project` 截取项目结构树。
-   - 例如：输入 `Terminal` 截取终端内容。
-4. 截图完成后，IDE 会弹出提示显示保存的文件路径。截图将以 PNG 格式保存在项目根目录下。
+All other tool windows (Project, Terminal, Build, etc.) are rendered with Swing and go through the full-content capture
+path.
 
-## 运行环境要求 (Requirements)
+## Installation
 
-- **IDE**: IntelliJ IDEA 2021.1 或更高版本（或其它基于 IntelliJ Platform 的 IDE，如 PyCharm, WebStorm, Android Studio 等）。
-- **Java**: Java 11 或更高版本。
+### From JetBrains Marketplace
 
-## 开发者相关 (Development)
+1. Open IntelliJ IDEA.
+2. Go to `File` → `Settings` → `Plugins` (on macOS: `IntelliJ IDEA` → `Settings` → `Plugins`).
+3. Open the `Marketplace` tab.
+4. Search for **"Ide-Window-Capture"**.
+5. Click `Install` and restart the IDE when prompted.
 
-### 从源码构建 (Building from Source)
+### Manual installation
 
-如果你想自行编译此项目，请确保已安装 JDK 17+，然后在项目根目录下运行：
+1. Download the latest plugin ZIP from the [Releases](../../releases) page.
+2. Open the `Plugins` settings page in IntelliJ IDEA.
+3. Click the gear icon ⚙️ and choose `Install Plugin from Disk...`.
+4. Select the downloaded ZIP file and confirm.
+5. Restart the IDE.
+
+## Usage
+
+1. Open the **`Tools`** menu in the IDE menu bar.
+2. Click **`Capture Tool Window Screenshot`**.
+3. In the dialog, enter the Tool Window **ID** you want to capture (note: the ID, not the display name).
+    - For example, enter `Project` to capture the project tree.
+    - For example, enter `Terminal` to capture the terminal.
+    - If you mistype it, the dialog will list all IDs currently available.
+4. If you entered `AIAssistant`, choose between Chat and Agent.
+5. When the capture finishes, a notification shows the save path. The file is saved as PNG in the project root.
+
+### Known limitations
+
+- A single screenshot is capped at 200,000 logical pixels in height; anything beyond that is truncated.
+- The width follows the tool window's **current** width, so widening or narrowing the panel produces different widths
+  and different line-wrapping.
+- The Agent view supports visible-area capture only (reasons above).
+
+## Requirements
+
+- **IDE**: IntelliJ Platform 2025.2 (build 252.25557) or newer — e.g. IntelliJ IDEA, PyCharm, WebStorm, Android Studio.
+- **Java**: the JBR 21+ bundled with the IDE (no separate installation needed).
+
+## Development
+
+### Building from source
+
+Requires JDK 21+:
 
 ```bash
-./gradlew buildPlugin
+./gradlew buildPlugin      # package; output in build/distributions/
+./gradlew runIde           # launch a sandbox IDE with the plugin
+./gradlew test             # run unit tests
+./gradlew verifyPlugin     # run the IntelliJ Plugin Verifier
 ```
 
-编译生成的安装包位于 `build/distributions/` 目录下。
+### Code structure
 
-## 许可证 (License)
+- `CaptureToolWindowAction.kt` — all the capture logic: the Swing full-content path and the Compose screen-grab path.
+- `StreamingPngWriter.kt` — a hand-written streaming PNG encoder. `ImageIO`'s built-in `PNGImageWriter` supports no
+  incremental writing mode (`canWriteSequence` / `canReplacePixels` / `canWriteEmpty` are all `false`), so pixels
+  cannot be rendered and flushed to disk incrementally — hence the custom implementation.
 
-本项目采用 [MIT 许可证](LICENSE) 进行开源。
+## License
+
+This project is open-sourced under the [MIT License](LICENSE).
 
 ---
 
-*由 Ethan 开发，旨在提升开发协作与文档编写效率。*
+*Developed by Ethan with the goal of boosting development collaboration and documentation productivity.*
