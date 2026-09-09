@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "y.e"
-version = "1.0"
+version = "1.0.2"
 
 repositories {
     mavenCentral()
@@ -18,7 +18,7 @@ repositories {
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin.html
 dependencies {
     intellijPlatform {
-        intellijIdea("2025.2.4")
+        intellijIdea("2025.3.3")
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
 
         // Add plugin dependencies for compilation here:
@@ -26,6 +26,8 @@ dependencies {
         composeUI()
 
     }
+
+    testImplementation("junit:junit:4.13.2")
 }
 
 intellijPlatform {
@@ -51,6 +53,9 @@ tasks {
     withType<JavaCompile> {
         sourceCompatibility = "21"
         targetCompatibility = "21"
+    }
+    publishPlugin {
+        token = providers.gradleProperty("intellijPlatformPublishingToken")
     }
 }
 

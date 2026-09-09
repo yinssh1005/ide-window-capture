@@ -59,6 +59,10 @@
 
 编译生成的安装包位于 `build/distributions/` 目录下。
 
+## 许可证 (License)
+
+本项目采用 [MIT 许可证](LICENSE) 进行开源。
+
 ---
 
 *由 Ethan 开发，旨在提升开发协作与文档编写效率。*
