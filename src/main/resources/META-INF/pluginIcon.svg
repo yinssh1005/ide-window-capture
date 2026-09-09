@@ -1,1 +1,10 @@
-<?xml version="1.0" ?><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><title/><g data-name="Layer 50" id="Layer_50"><path d="M26,24.5H24.5V9a.5.5,0,0,0-.5-.5H10a.5.5,0,1,0,0,1H23.5V27a.5.5,0,0,0,1,0V25.5H26a.5.5,0,0,0,0-1Z"/><path d="M22,24.5H8.5V7a.5.5,0,0,0-1,0V8.5H6a.5.5,0,0,0,0,1H7.5V25a.5.5,0,0,0,.5.5H22a.5.5,0,1,0,0-1Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" viewBox="0 0 130 130">
+    <!-- Ide-Window-Capture 插件图标：靛蓝圆角徽标 + 对角取景框角标（截图/裁剪语义，风格对齐 IDE Radio） -->
+    <rect x="13" y="13" width="104" height="104" rx="24" fill="#4F46E5"/>
+    <!-- 左下取景角 ⌞ -->
+    <rect x="24" y="25" width="8" height="72" rx="4" fill="#FFFFFF"/>
+    <rect x="24" y="97" width="56" height="8" rx="4" fill="#FFFFFF"/>
+    <!-- 右上取景角 ⌝ -->
+    <rect x="98" y="25" width="8" height="72" rx="4" fill="#FFFFFF"/>
+    <rect x="50" y="25" width="56" height="8" rx="4" fill="#7DD3FC"/>
+</svg>
